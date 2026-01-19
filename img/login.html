@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url(/img/bg\ img\ login.jpg);
+            background-repeat: no-repeat;
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+        .signup-box { 
+            background: rgba(44, 62, 80, 0.7);
+            padding: 20px 40px;
+            width: 250px;
+            margin-top: 90px;
+            margin-left: 180px;
+            margin: 0 auto;
+        }
+        h3 {
+            text-align: center;
+            color: rgb(0, 255, 0);
+        }
+        form {
+            width: 240px;
+            text-align: center;
+            margin-top: -10;
+        }
+        input {
+            width: 240px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 200;
+            transition: border 0.5s;
+            outline: none;
+            height: 35px;
+        }
+        button{
+            border: none;
+            width: 180px;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 25px;
+            padding: 10px 0;
+            border-radius: 10px;
+            background: gold;
+            cursor: pointer;
+        }
+        button:hover {
+            color: rgb(0, 255, 0);
+            background: black;
+        }
+        a {
+            color:rgb(0, 255, 0);
+        }
+        a:hover {
+            color: red;
+        }
+        p {
+            color: white;
+        }
+        
+
+    </style>
+</head>
+<body>
+    <div class="signup-box">
+        <h3>Login</h3>
+
+
+        <form action="index.html" method="GET">
+            <input type="email" placeholder="Email" required>
+            <br><br>
+
+            <input type="password" placeholder="Password" required>
+            <br><br>
+
+            <a href="index.html"><button type="button">Login</button></a>
+
+            <div class="login">
+                <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+            </div>
+        </form>
+    </div>
+    
+</body>
+</html>
