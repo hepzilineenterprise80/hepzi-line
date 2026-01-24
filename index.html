@@ -4,522 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hepzi Line</title>
-    <style>
-        *{
-            padding: 0;
-            margin: 0;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            min-height: 100vh;
-            -webkit-font-smoothing:antialiased;
-            -moz-osx-font-smoothing:grayscale;
-        }
-        a{
-            text-decoration: none;
-            color: inherit;
-        }
-        .navbar {
-            background-color: rgb(121, 49, 49);
-            box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.16);
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            width: 100%;
-            z-index: 1000;
-            filter: brightness(1.03);
-        }
-
-        .navbar-top {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.6rem 1rem;
-            position: relative;
-            gap: 1rem;
-        }
-
-        .brand { 
-            display:flex; 
-            align-items:center; 
-            gap:0.5rem;
-            font-size: 20px;
-            font-weight: 600;
-            color: white;
-        }
-        .brand img { 
-            height:40px; 
-            display:block; 
-            box-shadow: 2px 2px 6px rgba(0,0,0,0.12); 
-        }
-
-        /* Nav */
-        .nav-ul { 
-            list-style:none; 
-            display:flex; 
-            gap:0.5rem; 
-            margin:0; 
-            padding:0; 
-            align-items:center; 
-        }
-        .nav-ul a { 
-            color:#fff; 
-            padding:0.45rem 0.8rem; 
-            border-radius:6px; 
-            display:inline-block; 
-            font-weight:600; 
-        }
-        .nav-ul a:hover, .nav-ul a:focus { 
-            background: rgba(255,255,255,0.08); 
-            outline:none 
-        }
-        .nav-ul .active { 
-            background: rgba(255,255,255,0.12); 
-        }
-
-        /* Mobile toggle */
-        .nav-toggle { 
-            background:transparent;
-            border:0;color:#fff;
-            font-size:1.4rem;
-            display:flex; 
-            align-items:center;
-            padding:6px;
-            cursor:pointer; 
-        }
-        .nav-toggle:focus { 
-            outline:2px solid rgba(255,255,255,0.25); 
-            border-radius:6px; 
-        }
-
-        /* Mobile menu hidden by default */
-        .mobile-nav { 
-            display:none; 
-        }
-
-        @media (max-width: 768px) {
-            .nav-ul { 
-                flex-direction:column; 
-                gap:0; 
-            }
-            .nav-ul a { 
-                width:100%; 
-                padding:0.9rem 1rem; 
-            }
-            .navbar-top { 
-                padding:0.5rem 0.9rem; 
-            }
-
-            /* hide desktop nav, show toggle */
-            nav.desktop { 
-                display:none; 
-            }
-            .nav-toggle { 
-                display:flex; 
-            }
-
-            /* mobile menu container */
-            .mobile-nav { 
-                display:block; 
-                background: linear-gradient(180deg, rgba(0,0,0,0.04), transparent); 
-                overflow:hidden; 
-                max-height:0; 
-                transition: max-height 280ms ease; 
-            }
-            .mobile-nav.open { 
-                max-height: 400px; 
-            }
-        }
-        
-        @media (min-width:769px) {
-            .nav-toggle { 
-                display:none; 
-            }
-            nav.desktop { 
-                display:flex; 
-            }
-        }
-        /* Main / hero */
-        .site-main { 
-            padding: 0;
-        }
-        .hero { 
-            position:relative; 
-            height:60vh; 
-            min-height:320px; 
-            display:flex; 
-            align-items:center; 
-            justify-content:center; 
-            overflow:hidden; 
-            background:#111; 
-        }
-        .hero-video { 
-            position:absolute; 
-            inset:0; width:100%; 
-            height:100%; 
-            object-fit:cover; 
-            filter:brightness(0.85); 
-            pointer-events:none;
-            margin: 0;
-        }
-        .hero-overlay { 
-            position:relative; 
-            z-index:2; 
-            text-align:center; 
-            color:#fff; 
-            padding:2rem; 
-            max-width:1100px; 
-        }
-        .hero-title { 
-            font-size:clamp(1.4rem, 3.6vw, 2.6rem); 
-            margin-bottom:0.4rem; 
-            font-weight:700;
-        }
-        .hero-sub { 
-            font-size:clamp(1rem, 2.2vw, 1.2rem); 
-            opacity:0.9; 
-        }
-        .hero-dim { 
-            position:absolute; 
-            inset:0; 
-            background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.35)); 
-            z-index:1;
-        }
-        .btn { 
-            display:inline-block; 
-            text-decoration:none; 
-            padding:0.7rem 1.1rem; 
-            border-radius:8px; 
-            font-weight:700; 
-            margin-top: 3rem;
-        }
-        .btn-primary { 
-            background:#ffcd00; 
-            color:#1a1a1a; 
-            box-shadow:0 6px 18px rgba(255,205,0,0.14); 
-            transition:transform .12s ease, box-shadow .12s ease; 
-        }
-        .btn-primary:hover, .btn-primary:focus { 
-            transform:translateY(-2px); 
-            box-shadow:0 10px 28px rgba(255,205,0,0.18); 
-            outline:none; 
-        }
-
-        /* sliding images */
-        .slider {
-            display: flex; 
-            overflow-x: auto; 
-            scroll-behavior: smooth;
-            gap: 1rem; 
-            padding: 1rem 0.5rem;
-        }
-        .slider-container { 
-            position: relative; 
-        }
-        
-        .nav-btn {
-            border: none;
-            background: rgba(0,0,0,0.6);
-            color: #fff;
-            padding: 0.5rem 0.7rem;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 1.2rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 60;
-        }
-        .nav-btn.left, .nav-btn.right {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-        .nav-btn.left { 
-            left: 0.5rem; 
-        }
-        .nav-btn.right { 
-            right: 0.5rem; 
-        }
-        .slider::-webkit-scrollbar { 
-            display: none; 
-        }
-
-        .product-card {
-            flex: 0 0 auto; 
-            width: 220px;
-            border-radius: 10px;
-            padding: 0.9rem; 
-            text-align: center; 
-            background: rgb(255, 255, 255);
-            border:1px solid rgba(15,15,15,0.04);
-            box-shadow: 0 8px 18px rgba(10,10,10,0.06);
-            transition: transform .18s ease, box-shadow .18s ease;
-            position: relative;
-            z-index: 1;
-        }
-        .product-card img { 
-            max-width: 100%;
-            height: 150px; 
-            object-fit:cover;
-            margin-bottom: 0.6rem; 
-            border-radius:20px;box-shadow: 0 6px 18px rgba(10,10,10,0.06);
-            box-shadow: 0 8px 18px rgba(10,10,10,0.06);
-        }
-        .product-card:hover{ 
-            transform: translateY(-6px); 
-            box-shadow:0 18px 40px rgba(10,10,10,0.08); 
-        }
-
-        /* Add-to-cart button styles */
-        .add-to-cart {
-            display: inline-block;
-            background: #000000;
-            color: #fff;
-            border: none;
-            padding: 0.55rem 0.9rem;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.95rem;
-            transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
-            box-shadow: 0 8px 20px rgba(31,111,235,0.12);
-        }
-        .add-to-cart:hover { 
-            transform: translateY(-3px); 
-            box-shadow: 0 14px 30px rgba(31,111,235,0.16); 
-        }
-        .add-to-cart:active { 
-            transform: translateY(-1px); 
-        }
-        .add-to-cart[disabled] { 
-            opacity: 0.6; 
-            cursor: not-allowed; 
-            transform: none; 
-            box-shadow: none; 
-        }
-
-        @media (max-width: 480px) {
-            .add-to-cart { 
-                padding: 0.45rem 0.7rem; 
-                font-size: 0.9rem; 
-                border-radius: 8px; 
-            }
-        }
-
-        .items-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 1.5rem;
-            padding: 0.75rem 1rem 1.25rem 1rem;
-            background: #fff;
-        }
-        .items-card {
-            border-radius: 10px;
-            padding: 0.9rem;
-            text-align: center;
-            background: rgb(255, 255, 255);
-            border:1px solid rgba(15,15,15,0.04);
-            box-shadow: 0 8px 18px rgba(10,10,10,0.06);
-            transition: transform .18s ease, box-shadow .18s ease;
-            position: relative;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .items-card img {
-            max-width: 100%;
-            height: 150px; 
-            object-fit:cover;
-            margin-bottom: 0.6rem; 
-            border-radius:20px;box-shadow: 0 6px 18px rgba(10,10,10,0.06);
-            box-shadow: 0 8px 18px rgba(10,10,10,0.06);
-        }
-        .items-card:hover {
-            transform: translateY(-6px); 
-            box-shadow:0 18px 40px rgba(10,10,10,0.08); 
-        }
-
-        .items-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 1.5rem;
-            padding: 0.75rem 1rem 1.25rem 1rem;
-            background: #fff;
-        }
-        .items-card {
-            border-radius: 10px;
-            padding: 0.9rem;
-            text-align: center;
-            background: rgb(255, 255, 255);
-            border:1px solid rgba(15,15,15,0.04);
-            box-shadow: 0 8px 18px rgba(10,10,10,0.06);
-            transition: transform .18s ease, box-shadow .18s ease;
-            position: relative;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .items-card img {
-            max-width: 100%;
-            height: 150px; 
-            object-fit:cover;
-            margin-bottom: 0.6rem; 
-            border-radius:20px;box-shadow: 0 6px 18px rgba(10,10,10,0.06);
-            box-shadow: 0 8px 18px rgba(10,10,10,0.06);
-        }
-        .items-card:hover {
-            transform: translateY(-6px); 
-            box-shadow:0 18px 40px rgba(10,10,10,0.08); 
-        }
-
-        /* footer styles (realistic) */
-        .site-footer { 
-            background: rgb(121, 49, 49); 
-            color: #cbd5e1; 
-            padding: 3rem 0 1.5rem; 
-            margin-top: 2rem; 
-            font-size: 0.95rem; 
-        }
-        .site-footer .footer-inner { 
-            max-width: 1200px; 
-            margin: 0 auto; 
-            padding: 0 1rem; 
-            display: grid; 
-            grid-template-columns: repeat(4,1fr); 
-            gap: 1.5rem; 
-            align-items: start; 
-        }
-        .site-footer h4 { 
-            color: #fff; 
-            margin-bottom: 0.6rem; 
-            font-size: 1rem; 
-        }
-        .site-footer p, .site-footer li { 
-            color: #cbd5e1; 
-            line-height: 1.5; 
-        }
-        .site-footer .footer-links { 
-            list-style: none; 
-            padding: 0; 
-            margin: 0; 
-        }
-        .site-footer .footer-links li { 
-            margin-bottom: 0.45rem; 
-        }
-        /* newsletter form */
-        .newsletter-form { 
-            display: flex; 
-            gap: 0.5rem; 
-            margin-top: 0.6rem; 
-        }
-        .newsletter-form input { 
-            flex: 1 1 auto; 
-            padding: 0.5rem 0.6rem; 
-            border-radius: 6px; 
-            border: 1px solid rgba(255,255,255,0.08); 
-            background: rgba(255,255,255,0.02); 
-            color: #fff; 
-            outline: none; 
-        }
-        .newsletter-form input::placeholder { 
-            color: #9aa4b2; 
-        }
-        .newsletter-form button { 
-            padding: 0.5rem 0.8rem; 
-            border-radius: 6px; 
-            background: #1f6feb; 
-            color: #fff; 
-            border: none; 
-            cursor: pointer; 
-        }
-            @media (max-width: 480px) { .newsletter-form { 
-                flex-direction: column; 
-                align-items: stretch; 
-            } 
-            .newsletter-form input, .newsletter-form button { 
-                width: 100%; 
-            } 
-        }
-            .site-footer a { 
-                color: #cbd5e1; 
-                text-decoration: none; 
-            }
-            .site-footer a:hover { 
-                color: #fff; 
-                text-decoration: underline; 
-            }
-            .site-footer .brand { 
-                display: flex; 
-                align-items: center; 
-                gap: 0.5rem; 
-            }
-        .site-footer .footer-bottom { 
-            border-top: 1px solid rgba(63, 62, 62, 0.05); 
-            margin-top: 1.25rem; 
-            padding-top: 1rem; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            flex-wrap: wrap; 
-            gap: 0.75rem; 
-        }
-        
-        .site-footer .payments { 
-            display: flex; 
-            gap: 0.5rem; 
-            align-items: center; 
-            margin-left: 2rem;
-        }
-        .site-footer .socials { 
-            display: flex; 
-            gap: 0.5rem; 
-            align-items: center;
-            margin-right: 2rem;
-        }
-        .socials img {
-            height: 22px;
-            width: auto;
-            display: inline-block;
-            margin-left: 0.5rem;
-            opacity: 0.9;
-            transition: transform .12s ease, opacity .12s ease;
-        }
-        .socials img:hover {
-            opacity: 1;
-            transform: translateY(-2px) scale(1.06);
-        }
-            @media (max-width: 800px) { 
-                .site-footer .footer-inner { 
-                    grid-template-columns: repeat(2,1fr); 
-                } 
-            }
-            @media (max-width: 480px) { 
-                .site-footer .footer-inner { 
-                    grid-template-columns: 1fr; 
-                    text-align: left; 
-                } 
-            .site-footer .footer-bottom { 
-                flex-direction: column; 
-                text-align: center; 
-            } 
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
         <div class="navbar">
             <div class="navbar-top">
-                <a class="brand" href="index.html"><img src="/img/logos/Hepzi Line logo.png" alt="Hepziline"> 
+                <a class="brand" href="index.html"><img src="img/logos/Hepzi Line logo.png" alt="Hepziline"> 
                 <span style="font-weight: 600; color: #fff;">Hepzi Line</span></a>
 
                 <nav class="desktop" aria-label="Primary navigation">
@@ -532,7 +23,7 @@
                     </ul>
                 </nav>
 
-                <button class="nav-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+                <label class="nav-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation">☰</label>
             </div>
 
             <div id="mobile-menu" class="mobile-nav" aria-hidden="true">
@@ -551,8 +42,8 @@
 
     <main class="site-main">
         <section class="hero" aria-label="Hero">
-            <video class="hero-video" autoplay muted loop playsinline poster="/vid/vid card (1).jpg">
-                <source src="/vid/Sauvage Eau Forte - TVC Complementary(720P_HD).mp4" type="video/mp4">
+            <video class="hero-video" autoplay muted loop playsinline poster="vid/vid card (1).jpg">
+                <source src="vid/Sauvage Eau Forte - TVC Complementary(720P_HD).mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
             <div class="hero-dim" aria-hidden="true"></div>
@@ -571,61 +62,61 @@
                     onclick="scrollSlider(-1)">&#10094;</button>
                 <div class="slider" id="productSlider">
             <div class="product-card">
-                <a href="#"><img src="/img/Cosmetics/1 MILLION 2.jpg" alt="1 MILLION"><br></a>
+                <a href="#"><img src="img/Cosmetics/1 MILLION 2.jpg" alt="1 MILLION"><br></a>
                 <h4>1 MILLION Purfume</h4><br>
                 <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">500.00</span></p><br>
                 <button class="add-to-cart">Add to Bag</button>
             </div>
             <div class="product-card">
-                <a href="#"><img src="/img/Cosmetics/212 MEN.jpg" alt="212 MEN"></a>
+                <a href="#"><img src="img/Cosmetics/212 MEN.jpg" alt="212 MEN"></a>
                 <h4>212 MEN</h4><br>
                 <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">300.00</span></p><br>
                 <button class="add-to-cart">Add to Bag</button>
             </div>
             <div class="product-card">
-                <a href="#"><img src="/img/Cosmetics/A Gentle Farewell - Atelier Labo.jpg" alt="A Gentle Farewell - Atelier Labo"></a>
+                <a href="#"><img src="img/Cosmetics/A Gentle Farewell - Atelier Labo.jpg" alt="A Gentle Farewell - Atelier Labo"></a>
                 <h4>A Gentle Farewell - Atelier Labo</h4><br></a>
                 <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">7,00.00</span></p><br>
                 <button class="add-to-cart">Add to Bag</button>
             </div>
             <div class="product-card">
-                <a href="#"><img src="/img/Cosmetics/adodas body spray.jpg" alt="adidas body spray"></a>
+                <a href="#"><img src="img/Cosmetics/adodas body spray.jpg" alt="adidas body spray"></a>
                 <h4>Adidas body spraye</h4><br>
                 <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">200.00</span></p><br>
                 <button class="add-to-cart">Add to Bag</button>
             </div>
             <div class="product-card">
-                <a href="#"><img src="/img/Cosmetics/Argan oil shampoo.jpg" alt="Argan oil shampoo"></a>
+                <a href="#"><img src="img/Cosmetics/Argan oil shampoo.jpg" alt="Argan oil shampoo"></a>
                 <h4>Argan oil shampoo"</h4><br>
                 <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">250.00</span></p><br>
                 <button class="add-to-cart">Add to Bag</button>
             </div>
             <div class="product-card">
-                <a href="#"><img src="/img/Cosmetics/AVITAPURE Minoxidil Beard Growth Oil.jpg" alt="AVITAPURE Minoxidil Beard Growth Oil"></a>
+                <a href="#"><img src="img/Cosmetics/AVITAPURE Minoxidil Beard Growth Oil.jpg" alt="AVITAPURE Minoxidil Beard Growth Oil"></a>
                 <h4>AVITAPURE Minoxidil Beard Growth Oil</h4><br>
                 <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">500.00</span></p><br>
                 <button class="add-to-cart">Add to Bag</button>
             </div>
             <div class="product-card">
-                <a href="#"><img src="/img/Cosmetics/AXE Excite.jpg" alt="AXE Excite"></a>
+                <a href="#"><img src="img/Cosmetics/AXE Excite.jpg" alt="AXE Excite"></a>
                 <h4>AXE Excite</h4><br>
                 <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">100.00</span></p><br>
                 <button class="add-to-cart">Add to Bag</button>
             </div>
             <div class="product-card">
-                <a href="#"><img src="/img/Cosmetics/Batana Oil Hair Care.jpg" alt="Batana Oil Hair Care"></a>
+                <a href="#"><img src="img/Cosmetics/Batana Oil Hair Care.jpg" alt="Batana Oil Hair Care"></a>
                 <h4>Batana Oil Hair Care</h4><br>
                 <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">150.00</span></p><br>
                 <button class="add-to-cart">Add to Bag</button>
             </div>
             <div class="product-card">
-                <a href="#"><img src="/img/Cosmetics/Bio Claire.jpg" alt="Bio Claire"></a>
+                <a href="#"><img src="img/Cosmetics/Bio Claire.jpg" alt="Bio Claire"></a>
                 <h4>Bio Claire</h4><br>
                 <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">80.00</span></p><br>
                 <button class="add-to-cart">Add to Bag</button>
             </div>
             <div class="product-card">
-                <a href="#"><img src="/img/Cosmetics/Boitin Rosemary & onion hair oil.jpg" alt="Boitin Rosemary & onion hair oil"></a>
+                <a href="#"><img src="img/Cosmetics/Boitin Rosemary & onion hair oil.jpg" alt="Boitin Rosemary & onion hair oil"></a>
                 <h4>Boitin Rosemary & onion hair oil</h4><br>
                 <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">200.00</span></p><br>
                 <button class="add-to-cart">Add to Bag</button>
@@ -642,61 +133,61 @@
             <h4 style="text-align: center; padding: 2rem 2rem; margin: 0; font-size: 1.35rem; background-color: rgb(121, 49, 49); color: rgb(255, 255, 255);">Products Showcase</h4>
             <div class="items-grid">
                 <div class="items-card">
-                    <a href="#"><img src="/img/Cosmetics/Botanic Hearth Biotin Shampoo.jpg" alt="Botanic Hearth Biotin Shampoo"></a>
+                    <a href="#"><img src="img/Cosmetics/Botanic Hearth Biotin Shampoo.jpg" alt="Botanic Hearth Biotin Shampoo"></a>
                     <h4>Botanic Hearth Biotin Shampoo</h4><br>
                     <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">150.00</span></p><br>
                     <button class="add-to-cart">Add to Bag</button>
                 </div>
                 <div class="items-card">
-                    <a href="#"><img src="/img/Cosmetics/Caro White.jpg" alt="Caro White"></a>
+                    <a href="#"><img src="img/Cosmetics/Caro White.jpg" alt="Caro White"></a>
                     <h4>Caro White</h4><br>
                     <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">100.00</span></p><br>
                     <button class="add-to-cart">Add to Bag</button>
                 </div>
                 <div class="items-card">
-                    <a href="#"><img src="/img/Cosmetics/CeraVe.jpg" alt="CeraVe"></a>
+                    <a href="#"><img src="img/Cosmetics/CeraVe.jpg" alt="CeraVe"></a>
                     <h4>CeraVe</h4><br>
                     <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">350.00</span></p><br>
                     <button class="add-to-cart">Add to Bag</button>
                 </div>
                 <div class="items-card">
-                    <a href="#"><img src="/img/Cosmetics/Deep Cleansing Charcoal Peel-Off Mask for Blackhead Removal.jpg" alt="Deep Cleansing Charcoal Peel-Off Mask"></a>
+                    <a href="#"><img src="img/Cosmetics/Deep Cleansing Charcoal Peel-Off Mask for Blackhead Removal.jpg" alt="Deep Cleansing Charcoal Peel-Off Mask"></a>
                     <h4>Deep Cleansing Charcoal Peel-Off Mask</h4><br>
                     <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">100.00</span></p><br>
                     <button class="add-to-cart">Add to Bag</button>
                 </div>
                 <div class="items-card">
-                    <a href="#"><img src="/img/Cosmetics/DIOR Sauvage Shower Gel.jpg" alt="DIOR Sauvage"></a>
+                    <a href="#"><img src="img/Cosmetics/DIOR Sauvage Shower Gel.jpg" alt="DIOR Sauvage"></a>
                     <h4>DIOR Sauvage</h4><br>
                     <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">200.00</span></p></p><br>
                     <button class="add-to-cart">Add to Bag</button>
                 </div>
                 <div class="items-card">
-                    <a href="#"><img src="/img/Cosmetics/Dove Body Wash.jpg" alt="Dove Body Wash"></a>
+                    <a href="#"><img src="img/Cosmetics/Dove Body Wash.jpg" alt="Dove Body Wash"></a>
                     <h4>Dove Body Wash</h4><br>
                     <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">200.00</span></p></p><br>
                     <button class="add-to-cart">Add to Bag</button>
                 </div>
                 <div class="items-card">
-                    <a href="#"><img src="/img/Cosmetics/Dove men +care.jpg" alt="Dove men +care"></a>
+                    <a href="#"><img src="img/Cosmetics/Dove men +care.jpg" alt="Dove men +care"></a>
                     <h4>Dove men +care</h4><br>
                     <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">200.00</span></p><br>
                     <button class="add-to-cart">Add to Bag</button>
                 </div>
                 <div class="items-card">
-                    <a href="#"><img src="/img/Cosmetics/E45 lotion.jpg" alt="E45 lotion"></a>
+                    <a href="#"><img src="img/Cosmetics/E45 lotion.jpg" alt="E45 lotion"></a>
                     <h4>E45 lotion</h4><br>
                     <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">500.00</span></p><br>
                     <button class="add-to-cart">Add to Bag</button>
                 </div>
                 <div class="items-card">
-                    <a href="#"><img src="/img/Cosmetics/Easy Glow Shower Ge, Lotion And Face Cream.jpg" alt="Easy Glow"></a>
+                    <a href="#"><img src="img/Cosmetics/Easy Glow Shower Ge, Lotion And Face Cream.jpg" alt="Easy Glow"></a>
                     <h4>Easy Glow</h4><br>
                     <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">300.00</span></p><br>
                     <button class="add-to-cart">Add to Bag</button>
                 </div>
                 <div class="items-card">
-                    <a href="#"><img src="/img/Cosmetics/Emporio Armani Stronger With You.jpg" alt="Emporio Armani Stronger With You"></a>
+                    <a href="#"><img src="img/Cosmetics/Emporio Armani Stronger With You.jpg" alt="Emporio Armani Stronger With You"></a>
                     <h4>Emporio Armani Stronger With You</h4><br>
                     <p>GH&#8373; <span style="color: tomato; font-size: 1rem; font-weight: bold;">500.00</span></p><br>
                     <button class="add-to-cart">Add to Bag</button>
@@ -711,7 +202,7 @@
     <footer class="site-footer">
         <div class="footer-inner">
             <div class="footer-col">
-                <a class="brand" href="index.html"><img src="/img/logos/Hepzi Line logo.png" alt="Hepziline" style="height:36px;"></a><br>
+                <a class="brand" href="index.html"><img src="img/logos/Hepzi Line logo.png" alt="Hepziline" style="height:36px;"></a><br>
                 <p><strong>Hepzi Line</strong><br>Quality products, fair prices, fast local delivery across Ghana.</p><br>
                 <div class="newsletter">
                     <h4 style="margin-top:0.6rem">Subscribe</h4>
@@ -753,60 +244,21 @@
         <div class="container footer-bottom">
             <div class="payments">
                 <small style="color:#9aa4b2;margin-right:0.5rem">Payment methods:</small>
-                <img src="/img/logos/visa.jpg" alt="Visa" style="height:22px;opacity:0.95;">
-                <img src="/img/logos/mastercard.png" alt="Mastercard" style="height:22px;opacity:0.95;">
-                <img src="/img/logos/momo.jpeg" alt="Mobile Money" style="height:22px;opacity:0.95;">
+                <img src="img/logos/visa.jpg" alt="Visa" style="height:22px;opacity:0.95;">
+                <img src="img/logos/mastercard.png" alt="Mastercard" style="height:22px;opacity:0.95;">
+                <img src="img/logos/momo.jpeg" alt="Mobile Money" style="height:22px;opacity:0.95;">
             </div>
             <div class="socials">
                 <small style="color:#9aa4b2;margin-right:0.5rem">Follow us:</small>
-                <a href="www.facebook.com"><img src="/img/logos/facebook.png" alt="Facebook"></a>
-                <a href="www.x.com"><img src="/img/logos/twitter.png" alt="Twitter"></a>
-                <a href="www.instagram.com"><img src="/img/logos/instagram.png" alt="Instagram"></a>
+                <a href="www.facebook.com"><img src="img/logos/facebook.png" alt="Facebook"></a>
+                <a href="www.x.com"><img src="img/logos/twitter.png" alt="Twitter"></a>
+                <a href="www.instagram.com"><img src="img/logos/instagram.png" alt="Instagram"></a>
             </div>
             <div style="width:100%;text-align: center;color:#9aa4b2; margin-top:0.6rem" >&copy; 2026 Hepzi Line. All rights reserved.</div>
         </div>
     </footer>
 
-    <script>
-        (function(){
-            const toggle = document.querySelector('.nav-toggle');
-            const mobile = document.getElementById('mobile-menu');
-            if(!toggle || !mobile) return;
-
-            toggle.addEventListener('click', function(){
-                const isOpen = mobile.classList.toggle('open');
-                toggle.setAttribute('aria-expanded', String(isOpen));
-                mobile.setAttribute('aria-hidden', String(!isOpen));
-            });
-
-            mobile.addEventListener('click', function(e){
-                if(e.target && e.target.tagName === 'A'){
-                    mobile.classList.remove('open');
-                    toggle.setAttribute('aria-expanded', 'false');
-                    mobile.setAttribute('aria-hidden', 'true');
-                }
-            });
-
-            document.addEventListener('keydown', function(e){
-                if(e.key === 'Escape'){
-                    mobile.classList.remove('open');
-                    toggle.setAttribute('aria-expanded', 'false');
-                    mobile.setAttribute('aria-hidden', 'true');
-                }
-            });
-
-            //slider
-            const slider = document.getElementById('productSlider');
-            window.scrollSlider = function(direction){
-                if(!slider) return;
-                const card = slider.querySelector('.product-card');
-                const gap = 16;
-                const scrollAmount = card ? (card.clientWidth + gap) : 300;
-                slider.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
-            };
-
-        })();
-    </script>
+    <script src="scripts.js"></script>
     
 </body>
 </html>
